@@ -1,5 +1,5 @@
 // "The War Australia Lost to Birds": timeline of our 66 s Emu War short (Western Australia, 1932), timed to the
-// voice (emu-short/voice/words.json). Shots, camera keys (same grammar as the bridge short: cuts on big jumps,
+// voice (stories/emu-war/voice/words.json). Shots, camera keys (same grammar as the bridge short: cuts on big jumps,
 // smootherstep glides, every hold creeps in, flip-kicks on impacts), the army truck's path, lens blur per beat.
 // Map (metres, y up, ground y = 0): a dirt road along x (|z| < 3) with wire fences at z = +-4.5; wheat north of it and
 // south-west of it; a dry paddock south-east (x > 34) with the dam; the farmyard at x -45..-2 north of the road; the

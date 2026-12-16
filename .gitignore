@@ -6,3 +6,6 @@ _cache/
 .DS_Store
 .env*
 .claude/settings.local.json
+.venv/
+finished/*
+!finished/.gitkeep

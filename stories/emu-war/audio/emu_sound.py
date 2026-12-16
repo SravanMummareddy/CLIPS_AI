@@ -10,7 +10,7 @@
 import os, sys, json, time
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
-STUDIO = os.path.join(HERE, "..", "..", "shorts-studio", "audio")
+STUDIO = os.path.join(HERE, "..", "..", "..", "shorts-studio", "audio")
 sys.path.insert(0, STUDIO)
 from dsp import (SR, TAU, ns, tt, rng, dbg, lp, hp, bp, peq, pan, st, place, fades, widen, make_ir, convolve_st, colored,
                  smooth_noise, modal, phase, integrated, momentary_max, true_peak, read_wav, write_wav, lra)

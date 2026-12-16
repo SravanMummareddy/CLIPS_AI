@@ -2,17 +2,31 @@
 
 Vertical cartoon story shorts: 2D characters in a painted 3D world, built with three.js and Remotion.
 
-| Folder | What it holds |
-|---|---|
-| `shorts-studio/` | Remotion project. Scenes are in `src/videos/`, helper scripts in `scripts/`, shared audio code in `audio/`. |
-| `emu-short/` | "The War Australia Lost to Birds": script and sources, voice-over, word timings, soundtrack. |
-| `claude-animated-shorts/` | Git submodule: the original [cartoon-3d-short skill](https://github.com/mromidev/claude-animated-shorts). |
+## Folder structure
 
-Rendered videos (`shorts-studio/out/`) are not in git because they are over GitHub's 100 MB file limit. Render them with the steps below.
+```
+CLIPS_AI/
+├── stories/                  one folder per video: everything except the animation code
+│   └── emu-war/              "The War Australia Lost to Birds"
+│       ├── SCRIPT.md         facts, sources, script, shot ideas
+│       ├── voice/            voice-over and word timings
+│       └── audio/            soundtrack script, stems, final mix
+├── shorts-studio/            Remotion project that draws and renders the videos
+│   ├── src/videos/<name>/    animation code per video (emu, bridge)
+│   ├── scripts/              voice, test stills, QA
+│   ├── audio/                shared sound code
+│   └── out/                  working renders (not in git)
+├── finished/                 final videos ready to publish (not in git)
+└── claude-animated-shorts/   git submodule: the original cartoon-3d-short skill
+```
+
+New video: put its script, voice and sound in `stories/<name>/` and its animation code in `shorts-studio/src/videos/<name>/`.
+
+Rendered videos (`shorts-studio/out/` and `finished/`) are not in git because they are over GitHub's 100 MB file limit. Render them with the steps below.
 
 ## Setup on a Mac
 
-Clone outside iCloud Drive: iCloud syncing can corrupt `.git` and `node_modules`.
+Clone outside iCloud Drive, and that includes `Documents` and `Desktop` if they sync: full renders crashed there (`icudtl.dat not found`), and syncing can corrupt `.git` and `node_modules`.
 
 ```sh
 git clone --recurse-submodules https://github.com/SravanMummareddy/CLIPS_AI.git
@@ -34,15 +48,15 @@ From `shorts-studio/`. Use `EmuShort` for the plain version or `EmuShortCaptions
 
 ```sh
 npx remotion render src/index.ts EmuShort out/emu/video.mp4 --codec h264 --crf 16 --scale 1.3333333333333333 --gl angle
-ffmpeg -y -i out/emu/video.mp4 -i ../emu-short/audio/mix.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 256k -shortest out/emu/emu_war_final.mp4
-python scripts/short_qa.py out/emu/emu_war_final.mp4 out/emu/qa
+ffmpeg -y -i out/emu/video.mp4 -i ../stories/emu-war/audio/mix.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 256k -shortest ../finished/emu_war_final.mp4
+python scripts/short_qa.py ../finished/emu_war_final.mp4 out/emu/qa
 ```
 
 Other commands:
 
 - Preview: `npm run studio`
 - Test stills: `node scripts/stills.mjs EmuShort out/emu/test/x_ 160,1025 0.5`
-- Rebuild the soundtrack: `python ../emu-short/audio/emu_sound.py`
+- Rebuild the soundtrack: `python ../stories/emu-war/audio/emu_sound.py`
 - New voice-over: `python scripts/voice.py script.txt out_dir --voice en-AU-WilliamMultilingualNeural --rate +22%`
 
 ## Notes
@@ -50,7 +64,7 @@ Other commands:
 - Use the exact 4/3 scale for 1440x2560. `--scale 1.3333` crashes, and `--width/--height` leaves a border around the picture.
 - Don't name two files the same except for case (`emu.ts` / `Emu.tsx`); it breaks on Windows and macOS.
 - Plain, no-text video is the default style. Captions are a second version.
-- `src/videos/emu/captions.ts` was generated once from `emu-short/voice/words.json`; regenerate it if the voice-over changes.
+- `src/videos/emu/captions.ts` was generated once from `stories/emu-war/voice/words.json`; regenerate it if the voice-over changes.
 
 ## Credits
 
