@@ -14,15 +14,22 @@
     "@remotion/cli": "^4.0.550",
     "@remotion/renderer": "^4.0.550",
     "@remotion/three": "^4.0.550",
+    "d3-geo": "^3.1.2",
+    "matter-js": "^0.20.0",
     "postprocessing": "^6.39.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "remotion": "^4.0.550",
-    "three": "^0.187.0"
+    "three": "^0.187.0",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
   },
   "devDependencies": {
+    "@types/d3-geo": "^3.1.1",
+    "@types/matter-js": "^0.20.2",
     "@types/react": "^19.3.4",
     "@types/three": "^0.187.0",
+    "@types/topojson-client": "^3.1.5",
     "typescript": "^7.0.2"
   }
 }

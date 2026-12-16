@@ -9,3 +9,5 @@ _cache/
 .venv/
 finished/*
 !finished/.gitkeep
+.venv-voice/
+stories/*/takes/

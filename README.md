@@ -20,6 +20,22 @@ CLIPS_AI/
 └── claude-animated-shorts/   git submodule: the original cartoon-3d-short skill
 ```
 
+**Paper-cutout videos (current style):** the full process is in the Claude Code skill `.claude/skills/paper-cutout-video/`. Open this folder in Claude Code and ask for a new video, or type `/paper-cutout-video`. The example is `stories/gimli-glider/`; its known errors are listed in its `FACTS.md`.
+
+Its free character voices need their own environment (about 1.3 GB, plus about 4 GB of models on first use):
+
+```bash
+python3.10 -m venv .venv-voice && .venv-voice/bin/pip install "setuptools<81" chatterbox-tts kokoro soundfile
+```
+
+On Windows the programs are in `.venv-voice/Scripts/` instead of `.venv-voice/bin/`.
+
+Render the example from `shorts-studio/`:
+
+```bash
+npx remotion render src/index.ts Gimli ../finished/gimli-glider/gimli_glider.mp4 --codec h264 --crf 20 --gl angle
+```
+
 New video: put its script, voice and sound in `stories/<name>/` and its animation code in `shorts-studio/src/videos/<name>/`.
 
 Rendered videos (`shorts-studio/out/` and `finished/`) are not in git because they are over GitHub's 100 MB file limit. Render them with the steps below.
